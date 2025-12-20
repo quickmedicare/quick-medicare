@@ -75,7 +75,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentPath, currentUs
           <a href="#/" className="flex items-center gap-3 group">
             <div className="relative h-12 w-12 md:h-14 md:w-14 overflow-hidden rounded-lg shadow-md transition-transform group-hover:scale-105">
                <img 
-                 src="images/logo.jpg" 
+                 src="/logo.jpg" 
                  alt="Quick Medicare Logo" 
                  className="w-full h-full object-cover"
                  onError={(e) => {
@@ -238,7 +238,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentPath, currentUs
             <div className="space-y-6">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 overflow-hidden rounded bg-white">
-                  <img src="images/logo.jpg" alt="Logo" className="w-full h-full object-cover" />
+                  <img src="/logo.jpg" alt="Logo" className="w-full h-full object-cover" />
                 </div>
                 <div>
                   <span className="font-serif font-bold text-2xl block leading-none">Quick Medicare</span>

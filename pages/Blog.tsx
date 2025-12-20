@@ -12,7 +12,7 @@ export const Blog: React.FC = () => {
       content: "Telemedicine has rapidly evolved from a niche convenience to a fundamental component of modern healthcare. In the wake of the global pandemic, hospitals and private practices have adopted digital infrastructure that allows for seamless remote diagnostics. This shift not only protects patients and staff from infectious diseases but also expands access to specialized care in rural areas.\n\nKey benefits include:\n1. Reduced wait times for patients.\n2. Increased efficiency for minor consultations.\n3. Better management of chronic conditions through remote monitoring tools.\n\nAs we look to the future, AI-driven triage and integrated wearable data will further enhance the capabilities of telemedicine.",
       date: "Oct 12, 2023",
       author: "Dr. Sarah Jenkins",
-      image: "images/blog.jpg"
+      image: "/blog.jpg"
     },
     {
       title: "Managing Burnout: A Guide for Resident Doctors",

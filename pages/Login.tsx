@@ -126,7 +126,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
           <div className="relative z-10">
             <div className="flex items-center gap-3 mb-12">
               <div className="h-10 w-10 overflow-hidden rounded bg-white">
-                  <img src="images/logo.jpg" alt="Logo" className="w-full h-full object-cover" />
+                  <img src="/logo.jpg"alt="Logo" className="w-full h-full object-cover" />
               </div>
               <h1 className="text-2xl font-serif font-bold">Quick Medicare</h1>
             </div>
