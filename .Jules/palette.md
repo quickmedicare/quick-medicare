@@ -1,0 +1,3 @@
+## 2025-05-14 - [Accessible Custom Radio Buttons with Tailwind `has-[:checked]`]
+**Learning:** Traditional "hidden radio" patterns often break accessibility or require complex sibling selectors (`peer-checked`). Using the Tailwind `has-[:checked]` pseudo-class on a parent `<label>` allows for clean, accessible custom styling while keeping the native `<input>` element focusable and readable by screen readers within its logical container.
+**Action:** Use `has-[:checked]` on parent labels combined with `sr-only` on the actual input to create custom form controls that maintain high accessibility and keyboard focus visibility.

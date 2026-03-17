@@ -65,7 +65,8 @@ export const EnquiryPopup: React.FC = () => {
       <div className="bg-white rounded-xl shadow-2xl w-full max-w-md relative overflow-hidden">
         <button 
           onClick={() => setIsOpen(false)}
-          className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors"
+          className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 rounded-full p-1"
+          aria-label="Close enquiry popup"
         >
           <X size={24} />
         </button>
@@ -86,27 +87,30 @@ export const EnquiryPopup: React.FC = () => {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Are you a?</label>
+              <fieldset>
+                <legend className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Are you a?</legend>
                 <div className="grid grid-cols-2 gap-3">
-                  <label className="border rounded-lg p-2 flex items-center justify-center gap-2 cursor-pointer hover:bg-slate-50 peer-checked:bg-primary-50 peer-checked:border-primary-500">
-                    <input type="radio" name="type" value="Hospital" className="accent-primary-600" defaultChecked />
+                  <label className="border rounded-lg p-2 flex items-center justify-center gap-2 cursor-pointer transition-colors hover:bg-slate-50 has-[:checked]:bg-primary-50 has-[:checked]:border-primary-500 has-[:checked]:text-primary-700 focus-within:ring-2 focus-within:ring-primary-500">
+                    <input type="radio" name="type" value="Hospital" className="sr-only" defaultChecked />
                     <span className="text-sm font-medium">Hospital</span>
                   </label>
-                  <label className="border rounded-lg p-2 flex items-center justify-center gap-2 cursor-pointer hover:bg-slate-50 hover:bg-slate-50 peer-checked:bg-primary-50 peer-checked:border-primary-500">
-                    <input type="radio" name="type" value="Doctor" className="accent-primary-600" />
+                  <label className="border rounded-lg p-2 flex items-center justify-center gap-2 cursor-pointer transition-colors hover:bg-slate-50 has-[:checked]:bg-primary-50 has-[:checked]:border-primary-500 has-[:checked]:text-primary-700 focus-within:ring-2 focus-within:ring-primary-500">
+                    <input type="radio" name="type" value="Doctor" className="sr-only" />
                     <span className="text-sm font-medium">Doctor</span>
                   </label>
                 </div>
+              </fieldset>
+              <div>
+                <label htmlFor="enquiry-name" className="sr-only">Your Name</label>
+                <input id="enquiry-name" required name="name" type="text" placeholder="Your Name" className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 outline-none text-sm" />
               </div>
               <div>
-                <input required name="name" type="text" placeholder="Your Name" className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 outline-none text-sm" />
+                <label htmlFor="enquiry-phone" className="sr-only">Phone Number</label>
+                <input id="enquiry-phone" required name="phone" type="tel" placeholder="Phone Number" className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 outline-none text-sm" />
               </div>
               <div>
-                <input required name="phone" type="tel" placeholder="Phone Number" className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 outline-none text-sm" />
-              </div>
-              <div>
-                <textarea name="requirement" placeholder="Brief Requirement..." rows={2} className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 outline-none text-sm resize-none"></textarea>
+                <label htmlFor="enquiry-requirement" className="sr-only">Brief Requirement</label>
+                <textarea id="enquiry-requirement" name="requirement" placeholder="Brief Requirement..." rows={2} className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 outline-none text-sm resize-none"></textarea>
               </div>
               <button disabled={isSubmitting} className="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 rounded-lg transition-colors shadow-lg shadow-primary-200 disabled:bg-primary-400">
                 {isSubmitting ? 'Sending...' : 'Submit Enquiry'}
